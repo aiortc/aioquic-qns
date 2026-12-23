@@ -54,7 +54,10 @@ if [ -n "$TESTCASE" ]; then
             SERVER_PARAMS="--legacy-http"
             ;;
         "zerortt")
-            CLIENT_PARAMS="--legacy-http --session-ticket session.ticket --zero-rtt"
+            # Turn off path MTU discovery, as the runner counts the probes as 1-RTT
+            # data, which the test limits. This can be removed once this is merged:
+            # https://github.com/quic-interop/quic-interop-runner/pull/538
+            CLIENT_PARAMS="--legacy-http --session-ticket session.ticket --zero-rtt --max-datagram-size 1200"
             SERVER_PARAMS="--legacy-http"
             ;;
         *)

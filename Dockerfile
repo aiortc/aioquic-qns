@@ -2,7 +2,7 @@ FROM martenseemann/quic-network-simulator-endpoint:latest
 
 RUN apt-get update
 RUN apt-get install -y git-core python3-pip python3-venv
-RUN git clone https://github.com/aiortc/aioquic && cd /aioquic && git checkout 5660897f5c72a2066bcab5a982a5aa37c132a4c1
+RUN git clone https://github.com/aiortc/aioquic && cd /aioquic && git checkout 3578b3d7e4b8e23ff16bffb38f04909f1151f3ab
 WORKDIR /aioquic
 RUN python3 -m venv env
 RUN env/bin/pip install . -r requirements/examples.txt
